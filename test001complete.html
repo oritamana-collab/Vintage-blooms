@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Blooms | Curated Floras & Gifts</title>
+    <style>
+        :root {
+            --bg-color: #FAF6F0;
+            --header-bg: #EFE7DA;
+            --text-color: #332C27;
+            --accent-color: #8C5B52;
+            --border-color: #E6DCD0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: var(--text-color);
+        }
+
+        header p {
+            margin: 0;
+            font-style: italic;
+            color: #5A524D;
+        }
+
+        nav {
+            background-color: #E4D8C8;
+            padding: 0.5rem 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+            padding: 1rem;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            background-color: #F3ECE1;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #8C827B;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .buy-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: auto;
+        }
+
+        .buy-btn:hover {
+            background-color: #764A42;
+        }
+
+        /* Modal styling for checkout */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #FFFFFF;
+            margin: 10% auto;
+            padding: 2rem;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 8px;
+        }
+
+        .modal-header {
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"] {
+            width: 100%;
+            padding: 0.5rem;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .checkbox-group {
+            margin: 1rem 0;
+        }
+
+        .checkbox-group label {
+            display: inline-block;
+            margin-right: 1rem;
+            font-weight: normal;
+        }
+
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Vintage Blooms</h1>
+        <p>Curated Floras and Handcrafted Gifts</p>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#catalog">Catalog</a>
+    </nav>
+
+    <main id="home">
+        <section class="intro-section">
+            <h2>Welcome to Vintage Blooms</h2>
+            <p>Your local destination for curated florals and handcrafted gifts, bringing neighborhood charm straight to your door.</p>
+        </section>
+
+        <section id="catalog">
+            <h2 style="text-align: center;">Curated Collection</h2>
+            <div class="products-grid">
+                
+                <article class="product-card">
+                    <div class="product-image">[Visual: Heirloom Rose Bouquet]</div>
+                    <h3 class="product-title">Heirloom Rose Bouquet</h3>
+                    <p class="product-price">$75.00</p>
+                    <button class="buy-btn" onclick="openCheckout('Heirloom Rose Bouquet', '75.00')">Buy Now</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">[Visual: Lavender Meadows]</div>
+                    <h3 class="product-title">Lavender Meadows</h3>
+                    <p class="product-price">$60.00</p>
+                    <button class="buy-btn" onclick="openCheckout('Lavender Meadows', '60.00')">Buy Now</button>
+                </article>
+
+                <article class="product-card">
+                    <div class="product-image">[Visual: Artisan Gift Set]</div>
+                    <h3 class="product-title">Artisan Gift Set</h3>
+                    <p class="product-price">$50.00</p>
+                    <button class="buy-btn" onclick="openCheckout('Artisan Gift Set', '50.00')">Buy Now</button>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Interactive Checkout Prompt -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h3 class="modal-header">Complete Your Order</h3>
+            <p id="orderSummary"></p>
+            <form action="https://formspree.io/f/xdezeodw" method="POST" onsubmit="return validateCheckout(event)">
+                <input type="hidden" id="selected-item" name="item">
+
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact Number:</label>
+                    <input type="text" id="contact" name="contact" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="checkbox-group">
+                    <label><strong>Payment Method:</strong></label><br>
+                    <input type="checkbox" id="pay-mobile-net" name="payment" value="mobile-net">
+                    <label for="pay-mobile-net">Mobile Internet Transfer</label><br>
+                    
+                    <input type="checkbox" id="pay-mobile-bank" name="payment" value="mobile-bank">
+                    <label for="pay-mobile-bank">Mobile Banking</label><br>
+                    
+                    <input type="checkbox" id="pay-cash" name="payment" value="cash">
+                    <label for="pay-cash">Manual Cash Payment</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openCheckout(itemName, price) {
+            document.getElementById('orderSummary').innerText = "Ordering: " + itemName + " - $" + price;
+            document.getElementById('selected-item').value = itemName + " ($" + price + ")";
+            document.getElementById('checkoutModal').style.display = "block";
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('checkoutModal')) {
+                closeCheckout();
+            }
+        }
+
+        function validateCheckout(event) {
+            // Validate at least one payment method is checked
+            const checkboxes = document.querySelectorAll('input[name="payment"]:checked');
+            if (checkboxes.length === 0) {
+                event.preventDefault();
+                alert("Please select at least one payment method.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
