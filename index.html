@@ -125,19 +125,7 @@
         }
 
         .audio-container {
-            margin-bottom: 1rem;
-        }
-
-        .audio-label {
-            display: block;
-            font-size: 0.8rem;
-            color: #777;
-            margin-bottom: 0.2rem;
-            font-weight: bold;
-        }
-
-        .audio-player {
-            width: 100%;
+            display: none;
         }
 
         .buy-btn {
@@ -258,10 +246,8 @@
                     <h3 class="product-title">Heirloom Rose Bouquet</h3>
                     <p class="product-price">$75.00</p>
                     
-                    <!-- PASTE AUDIO HERE -->
                     <div class="audio-container">
-                        <span class="audio-label">PASTE AUDIO HERE:</span>
-                        <audio class="audio-player" controls src="PASTE_YOUR_AUDIO_URL_HERE"></audio>
+                        <audio class="audio-player" src="PASTE_YOUR_AUDIO_URL_HERE"></audio>
                     </div>
 
                     <button class="buy-btn" onclick="openCheckout('Heirloom Rose Bouquet', '75.00')">Buy Now</button>
@@ -274,10 +260,8 @@
                     <h3 class="product-title">Lavender Meadows</h3>
                     <p class="product-price">$60.00</p>
 
-                    <!-- PASTE AUDIO HERE -->
                     <div class="audio-container">
-                        <span class="audio-label">PASTE AUDIO HERE:</span>
-                        <audio class="audio-player" controls src="https://github.com/oritamana-collab/Vintage-blooms/raw/refs/heads/main/179745628043998766snvydzs9-voicemaker.in-speech.mp3"></audio>
+                        <audio class="audio-player" src="https://github.com/oritamana-collab/Vintage-blooms/raw/refs/heads/main/179745628043998766snvydzs9-voicemaker.in-speech.mp3"></audio>
                     </div>
 
                     <button class="buy-btn" onclick="openCheckout('Lavender Meadows', '60.00')">Buy Now</button>
@@ -290,10 +274,8 @@
                     <h3 class="product-title">Artisan Gift Set</h3>
                     <p class="product-price">$50.00</p>
 
-                    <!-- PASTE AUDIO HERE -->
                     <div class="audio-container">
-                        <span class="audio-label">PASTE AUDIO HERE:</span>
-                        <audio class="audio-player" controls src="https://github.com/oritamana-collab/Vintage-blooms/raw/refs/heads/main/1797456173516355925sbii3qsf-voicemaker.in-speech.mp3"></audio>
+                        <audio class="audio-player" src="https://github.com/oritamana-collab/Vintage-blooms/raw/refs/heads/main/1797456173516355925sbii3qsf-voicemaker.in-speech.mp3"></audio>
                     </div>
 
                     <button class="buy-btn" onclick="openCheckout('Artisan Gift Set', '50.00')">Buy Now</button>
@@ -369,14 +351,14 @@
             return true;
         }
 
-        // Auto-play audio on page load
-        window.addEventListener('load', () => {
+        // Play audio when user clicks anywhere on the page
+        window.addEventListener('click', () => {
             const audios = document.querySelectorAll('.audio-player');
             audios.forEach(audio => {
                 const playPromise = audio.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(error => {
-                        console.log("Autoplay prevented by browser, requires user interaction.");
+                        console.log("Playback prevented or already playing.");
                     });
                 }
             });
