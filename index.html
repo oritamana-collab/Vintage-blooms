@@ -121,7 +121,23 @@
         .product-price {
             font-weight: bold;
             color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .audio-container {
             margin-bottom: 1rem;
+        }
+
+        .audio-label {
+            display: block;
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 0.2rem;
+            font-weight: bold;
+        }
+
+        .audio-player {
+            width: 100%;
         }
 
         .buy-btn {
@@ -237,31 +253,49 @@
                 
                 <article class="product-card">
                     <div class="product-image">
-                        <!-- PASTE YOUR IMAGE LINK IN src="" BELOW -->
                         <img src="https://raw.githubusercontent.com/oritamana-collab/Vintage-blooms/refs/heads/main/images%20(4)%20(3).jpeg" alt="Heirloom Rose Bouquet">
                     </div>
                     <h3 class="product-title">Heirloom Rose Bouquet</h3>
                     <p class="product-price">$75.00</p>
+                    
+                    <!-- PASTE AUDIO HERE -->
+                    <div class="audio-container">
+                        <span class="audio-label">PASTE AUDIO HERE:</span>
+                        <audio class="audio-player" controls src="PASTE_YOUR_AUDIO_URL_HERE"></audio>
+                    </div>
+
                     <button class="buy-btn" onclick="openCheckout('Heirloom Rose Bouquet', '75.00')">Buy Now</button>
                 </article>
 
                 <article class="product-card">
                     <div class="product-image">
-                        <!-- PASTE YOUR IMAGE LINK IN src="" BELOW -->
                         <img src="https://raw.githubusercontent.com/oritamana-collab/Vintage-blooms/refs/heads/main/images%20(4)%20(4).jpeg" alt="Lavender Meadows">
                     </div>
                     <h3 class="product-title">Lavender Meadows</h3>
                     <p class="product-price">$60.00</p>
+
+                    <!-- PASTE AUDIO HERE -->
+                    <div class="audio-container">
+                        <span class="audio-label">PASTE AUDIO HERE:</span>
+                        <audio class="audio-player" controls src="https://github.com/oritamana-collab/Vintage-blooms/raw/refs/heads/main/179745628043998766snvydzs9-voicemaker.in-speech.mp3"></audio>
+                    </div>
+
                     <button class="buy-btn" onclick="openCheckout('Lavender Meadows', '60.00')">Buy Now</button>
                 </article>
 
                 <article class="product-card">
                     <div class="product-image">
-                        <!-- PASTE YOUR IMAGE LINK IN src="" BELOW -->
                         <img src="https://raw.githubusercontent.com/oritamana-collab/Vintage-blooms/refs/heads/main/Artisan-Ethnique-Giftset-3pcs-copy-scaled.jpg" alt="Artisan Gift Set">
                     </div>
                     <h3 class="product-title">Artisan Gift Set</h3>
                     <p class="product-price">$50.00</p>
+
+                    <!-- PASTE AUDIO HERE -->
+                    <div class="audio-container">
+                        <span class="audio-label">PASTE AUDIO HERE:</span>
+                        <audio class="audio-player" controls src="https://github.com/oritamana-collab/Vintage-blooms/raw/refs/heads/main/1797456173516355925sbii3qsf-voicemaker.in-speech.mp3"></audio>
+                    </div>
+
                     <button class="buy-btn" onclick="openCheckout('Artisan Gift Set', '50.00')">Buy Now</button>
                 </article>
 
@@ -326,7 +360,6 @@
         }
 
         function validateCheckout(event) {
-            // Validate at least one payment method is checked
             const checkboxes = document.querySelectorAll('input[name="payment"]:checked');
             if (checkboxes.length === 0) {
                 event.preventDefault();
@@ -335,6 +368,25 @@
             }
             return true;
         }
+
+        // Auto-play audio on page load
+        window.addEventListener('load', () => {
+            const audios = document.querySelectorAll('.audio-player');
+            audios.forEach(audio => {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Autoplay prevented by browser, requires user interaction.");
+                    });
+                }
+            });
+        });
+
+        // Pause audio when leaving the page
+        window.addEventListener('beforeunload', () => {
+            const audios = document.querySelectorAll('.audio-player');
+            audios.forEach(audio => audio.pause());
+        });
     </script>
 </body>
 </html>
