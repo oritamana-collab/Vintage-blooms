@@ -72,6 +72,32 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
+        /* GIF Showcase Grid */
+        .showcase-section {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .showcase-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            background: #FFFFFF;
+        }
+
+        .showcase-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -233,6 +259,21 @@
         <section class="intro-section">
             <h2>Welcome to Vintage Blooms</h2>
             <p>Your local destination for curated florals and handcrafted gifts, bringing neighborhood charm straight to your door.</p>
+        </section>
+
+        <!-- New Visual Hook Section for GIFs -->
+        <section class="showcase-section">
+            <h2 style="font-size: 1.5rem; color: var(--text-color);">Experience the Craft</h2>
+            <div class="showcase-grid">
+                <article class="showcase-item">
+                    <!-- PASTE FIRST GIF PATH BELOW -->
+                    <img src="file_00000000464c81fa8865e745ec5a9462.gif" alt="Visual Showcase 1">
+                </article>
+                <article class="showcase-item">
+                    <!-- PASTE SECOND GIF PATH BELOW -->
+                    <img src="file_00000000e08081fa8bd5725ff69bc655.gif" alt="Visual Showcase 2">
+                </article>
+            </div>
         </section>
 
         <section id="catalog">
